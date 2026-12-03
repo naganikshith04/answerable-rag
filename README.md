@@ -10,7 +10,7 @@ Built with AI assistance.
 - Retrieves with dense vectors (Ollama `nomic-embed-text`), BM25 keywords, or both fused with reciprocal rank fusion.
 - Asks a local Ollama model for an answer made of sentences, each with a `chunk_id` and a verbatim quote.
 - Validates every citation on the server: the chunk must be in the retrieved set and the quote must be a normalised substring of it. Invalid citations are dropped.
-- A separate verifier call rates each sentence against its cited chunk. The result is `answered`, `partial` (unsupported sentences dropped and listed) or `abstain` with a reason code (`no_documents`, `low_retrieval`, `model_declined`, `no_valid_citation`, `unsupported`, `retry_exhausted`).
+- A separate verifier call rates each sentence against its cited chunk. The result is `answered`, `partial` (unsupported sentences dropped and listed; at least 30% of sentences must be supported, otherwise it abstains with `unsupported`) or `abstain` with a reason code (`no_documents`, `low_retrieval`, `model_declined`, `no_valid_citation`, `unsupported`, `retry_exhausted`).
 - On failure it rewrites the query (capped retries), re-retrieves with a union of results and tries again. Every step is recorded in a trace.
 - A Next.js UI ("The Sieve") shows the pipeline and a Threshold Lane view where dragging the support threshold re-sorts labelled questions between an answered and an abstained lane.
 
@@ -54,7 +54,7 @@ On Windows without `make`, use `.\tasks.ps1 test`, `.\tasks.ps1 serve` and so on
 
 ### FAISS wheel check
 
-The build plan asks to run `pip download faiss-cpu==1.16.0 --only-binary=:all:` for the target Python before pinning. **That check has not been run and no result is recorded.** Run it yourself and note the outcome here. An earlier install attempt showed that `numpy==2.5.5` does not exist (latest listed was 2.4.6), so the numpy pin was corrected to 2.4.6; the other pins are not verified against PyPI either. CI installs the pin on Linux with Python 3.12. If the wheel is missing for your platform, for example Windows, use WSL2, or pin the nearest older `faiss-cpu` that has a wheel for your Python and record the result here.
+The build plan asks to run `pip download faiss-cpu==1.16.0 --only-binary=:all:` for the target Python before pinning. **That check has not been run and no result is recorded**: the environment that produced this revision had no network or shell access, so the pins stay unverified. Run `pip download faiss-cpu==1.16.0 --only-binary=:all:` yourself (Python 3.12) and note the outcome here; if it fails, pin the nearest older `faiss-cpu` that resolves. An earlier install attempt showed that `numpy==2.5.5` does not exist (latest listed was 2.4.6), so the numpy pin was corrected to 2.4.6; the other pins are not verified against PyPI either. CI installs the pin on Linux with Python 3.12. If the wheel is missing for your platform, for example Windows, use WSL2, or pin the nearest older `faiss-cpu` that has a wheel for your Python and record the result here.
 
 ## Architecture
 
@@ -127,7 +127,7 @@ make eval
 `make fake-eval` runs the same harness offline with a rule-based fake LLM on a tiny bundled fixture (CI uses it). It validates the harness, not the models. `python -m evals.check_readme` verifies that any numbers placed between the `results:start` and `results:end` markers below come from the committed results JSON.
 
 <!-- results:start -->
-No real evaluation has been run yet, so there are no measured numbers, no committed `evals/results/` files, and `web/public/eval.json` is empty. The dataset has not been built either: `data/eval/`, `DATASET.md` and the flagged-items list do not exist until you run `python -m evals.build_dataset --seed 7` (it needs network access to download SQuAD 2.0). To produce results, pull `llama3.1:8b` and `nomic-embed-text`, then run `make eval`.
+No real evaluation has been completed, so there are no measured numbers, no committed `evals/results/` files, and `web/public/eval.json` is empty (the UI shows its empty state). The one attempted run failed immediately with exit code 2 because `nomic-embed-text` was not pulled in that environment; no model was evaluated. The dataset has not been built either: `data/eval/`, `DATASET.md` and the flagged-items list do not exist until you run `python -m evals.build_dataset --seed 7` (it needs network access to download SQuAD 2.0). To produce results, run `ollama pull llama3.1:8b` and `ollama pull nomic-embed-text`, then `python -m evals.build_dataset --seed 7`, `make eval`, and commit `data/eval/` and `evals/results/`.
 <!-- results:end -->
 
 ## Limitations
@@ -140,7 +140,7 @@ No real evaluation has been run yet, so there are no measured numbers, no commit
 - Scanned PDFs are unsupported (pages without a text layer are skipped with a warning).
 - The Windows `faiss-cpu` wheel may not exist for every Python; see the FAISS wheel check above.
 - The hash-embedder and rule-based fake used in tests and `--fake` say nothing about real model quality.
-- No screenshots, demo GIF, Lighthouse score or axe results are included yet; the UI has not been audited for accessibility with those tools.
+- No screenshots, demo GIF or Lighthouse score are included yet. The only accessibility check is the automated axe test in `web/tests/ask.test.tsx` (color-contrast rule disabled because jsdom has no layout); the UI has not been audited with Lighthouse.
 
 ## Licences and credits
 

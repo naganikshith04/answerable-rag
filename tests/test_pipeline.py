@@ -65,6 +65,14 @@ def test_d_mixed_verdict_is_partial():
     assert res.unsupported == ["Unsupported claim."] and res.supported_fraction == 0.5
 
 
+def test_d2_one_of_five_supported_is_not_partial():
+    five = {"answerable": True, "answer_sentences": [
+        {"text": f"Claim {i}.", "chunk_id": "tides#0", "quote": QUOTE} for i in range(5)]}
+    _, res = run([five, rating(True, False, False, False, False)], t_support=1.0)
+    assert res.abstain and res.outcome == "abstain" and res.reason == "unsupported"
+    assert res.answer is None and res.supported_fraction == 0.2
+
+
 def test_e_failure_rewrite_success():
     r, res = run([DECLINE, {"query": "tides gravitational pull moon"}, answer(), rating(True)], max_retries=2)
     assert res.outcome == "answered" and res.retries == 1

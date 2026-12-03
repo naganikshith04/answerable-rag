@@ -27,6 +27,10 @@ Reason = Literal[
 ]
 
 
+# A `partial` answer needs at least this fraction of sentences supported; below it the answer abstains.
+MIN_PARTIAL_FRACTION = 0.3
+
+
 class Thresholds(BaseModel):
     model_config = ConfigDict(extra="forbid")
     t_retrieval: float = Field(0.0, ge=-1.0, le=1.0)
@@ -168,7 +172,7 @@ class Pipeline:
                         common: dict[str, Any] = {"supported_fraction": round(frac, 4),
                                                   "verifier_score": round(vscore, 3),
                                                   "unsupported": unsupported}
-                        if frac >= th.t_support or supported:
+                        if frac >= th.t_support or (supported and frac >= MIN_PARTIAL_FRACTION):
                             kept = supported or valid
                             outcome = "answered" if frac >= th.t_support else "partial"
                             trace.append({"step": outcome, "kept": len(kept)})
