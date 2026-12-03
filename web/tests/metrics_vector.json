@@ -1,0 +1,18 @@
+{
+ "rows": [
+  {"label": "unanswerable", "split": "dev", "signals": {"top_score": 0.9, "supported_fraction": 0.2, "verifier_score": 2.0, "declined": false}},
+  {"label": "unanswerable", "split": "dev", "signals": {"top_score": 0.8, "supported_fraction": 0.4, "verifier_score": 2.0, "declined": false}},
+  {"label": "unanswerable", "split": "dev", "signals": {"top_score": 0.3, "supported_fraction": 0.9, "verifier_score": 4.0, "declined": false}},
+  {"label": "answerable", "split": "dev", "signals": {"top_score": 0.9, "supported_fraction": 0.9, "verifier_score": 4.0, "declined": false}},
+  {"label": "answerable", "split": "dev", "signals": {"top_score": 0.8, "supported_fraction": 0.6, "verifier_score": 3.0, "declined": false}},
+  {"label": "answerable", "split": "dev", "signals": {"top_score": 0.7, "supported_fraction": 1.0, "verifier_score": 5.0, "declined": false}},
+  {"label": "unanswerable", "split": "dev", "signals": {"top_score": 0.9, "supported_fraction": 0.8, "verifier_score": 4.0, "declined": false}},
+  {"label": "answerable", "split": "dev", "signals": {"top_score": 0.2, "supported_fraction": 0.7, "verifier_score": 4.0, "declined": false}}
+ ],
+ "points": [
+  {"t_retrieval": 0.0, "t_support": 0.0, "precision": 0.0, "recall": 0.0, "f1": 0.0, "over_abstention": 0.0},
+  {"t_retrieval": 0.5, "t_support": 0.5, "precision": 0.75, "recall": 0.75, "f1": 0.75, "over_abstention": 0.25},
+  {"t_retrieval": 0.5, "t_support": 0.85, "precision": 0.666666666666667, "recall": 1.0, "f1": 0.8, "over_abstention": 0.5},
+  {"t_retrieval": 0.0, "t_support": 1.01, "precision": 0.5, "recall": 1.0, "f1": 0.666666666666667, "over_abstention": 1.0}
+ ]
+}

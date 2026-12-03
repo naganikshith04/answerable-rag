@@ -55,6 +55,8 @@ def test_ts_vector_file_shared_with_web_tests():
     assert len(vec["rows"]) == 8 and len(vec["points"]) >= 4
     ts = (ROOT / "web" / "tests" / "metrics.test.ts").read_text(encoding="utf-8")
     assert "metrics_vector.json" in ts
+    web_vec = json.loads((ROOT / "web" / "tests" / "metrics_vector.json").read_text(encoding="utf-8"))
+    assert web_vec == vec
 
 
 def test_env_example_covers_every_setting():

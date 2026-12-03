@@ -13,7 +13,7 @@ dependencies = [
   "uvicorn==0.55.0",
   "pydantic==2.14.4",
   "faiss-cpu==1.16.0",
-  "numpy==2.5.5",
+  "numpy==2.4.6",
   "ollama==0.6.4",
   "httpx==0.29.0",
   "pypdf==7.2.0",

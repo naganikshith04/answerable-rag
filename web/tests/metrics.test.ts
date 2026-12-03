@@ -3,9 +3,10 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { metricsAt, type Row } from "../lib/metrics";
 
-// Shared vector computed and asserted in Python (tests/test_metrics.py); here it guards against drift.
+// Copy of tests/vectors/metrics_vector.json (a pytest keeps the two identical); it lives inside web/ so the
+// web package tests run on their own. The vector is computed and asserted in Python (tests/test_metrics.py).
 const vector = JSON.parse(
-  readFileSync(resolve(__dirname, "../../tests/vectors/metrics_vector.json"), "utf-8"),
+  readFileSync(resolve(__dirname, "./metrics_vector.json"), "utf-8"),
 ) as { rows: Row[]; points: { t_retrieval: number; t_support: number; precision: number; recall: number; f1: number; over_abstention: number }[] };
 
 describe("TypeScript metrics match the Python vectors", () => {

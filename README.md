@@ -54,7 +54,7 @@ On Windows without `make`, use `.\tasks.ps1 test`, `.\tasks.ps1 serve` and so on
 
 ### FAISS wheel check
 
-The build plan asks to run `pip download faiss-cpu==1.16.0 --only-binary=:all:` for the target Python before pinning. **That check was not run by the author of this repository** (the authoring environment could not run commands), so there is no recorded result. CI installs the pin on Linux with Python 3.12. If the wheel is missing for your platform, for example Windows, use WSL2, or pin the nearest older `faiss-cpu` that has a wheel for your Python and record the result here.
+The build plan asks to run `pip download faiss-cpu==1.16.0 --only-binary=:all:` for the target Python before pinning. **That check has not been run and no result is recorded.** Run it yourself and note the outcome here. An earlier install attempt showed that `numpy==2.5.5` does not exist (latest listed was 2.4.6), so the numpy pin was corrected to 2.4.6; the other pins are not verified against PyPI either. CI installs the pin on Linux with Python 3.12. If the wheel is missing for your platform, for example Windows, use WSL2, or pin the nearest older `faiss-cpu` that has a wheel for your Python and record the result here.
 
 ## Architecture
 
@@ -127,7 +127,7 @@ make eval
 `make fake-eval` runs the same harness offline with a rule-based fake LLM on a tiny bundled fixture (CI uses it). It validates the harness, not the models. `python -m evals.check_readme` verifies that any numbers placed between the `results:start` and `results:end` markers below come from the committed results JSON.
 
 <!-- results:start -->
-Results will be added here after the first real run (`make eval`).
+No real evaluation has been run yet, so there are no measured numbers, no committed `evals/results/` files, and `web/public/eval.json` is empty. The dataset has not been built either: `data/eval/`, `DATASET.md` and the flagged-items list do not exist until you run `python -m evals.build_dataset --seed 7` (it needs network access to download SQuAD 2.0). To produce results, pull `llama3.1:8b` and `nomic-embed-text`, then run `make eval`.
 <!-- results:end -->
 
 ## Limitations
@@ -140,7 +140,7 @@ Results will be added here after the first real run (`make eval`).
 - Scanned PDFs are unsupported (pages without a text layer are skipped with a warning).
 - The Windows `faiss-cpu` wheel may not exist for every Python; see the FAISS wheel check above.
 - The hash-embedder and rule-based fake used in tests and `--fake` say nothing about real model quality.
-- No screenshots or demo GIF are included yet.
+- No screenshots, demo GIF, Lighthouse score or axe results are included yet; the UI has not been audited for accessibility with those tools.
 
 ## Licences and credits
 
