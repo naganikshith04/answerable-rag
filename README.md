@@ -54,7 +54,7 @@ On Windows without `make`, use `.\tasks.ps1 test`, `.\tasks.ps1 serve` and so on
 
 ### FAISS wheel check
 
-The build plan asks to run `pip download faiss-cpu==1.16.0 --only-binary=:all:` for the target Python before pinning. **That check has not been run and no result is recorded**: the environment that produced this revision had no network or shell access, so the pins stay unverified. Run `pip download faiss-cpu==1.16.0 --only-binary=:all:` yourself (Python 3.12) and note the outcome here; if it fails, pin the nearest older `faiss-cpu` that resolves. An earlier install attempt showed that `numpy==2.5.5` does not exist (latest listed was 2.4.6), so the numpy pin was corrected to 2.4.6; the other pins are not verified against PyPI either. CI installs the pin on Linux with Python 3.12. If the wheel is missing for your platform, for example Windows, use WSL2, or pin the nearest older `faiss-cpu` that has a wheel for your Python and record the result here.
+The build plan asks to run `pip download faiss-cpu==1.16.0 --only-binary=:all:` for the target Python before pinning. **That check has still not been run and no result is recorded**: the environment that produced this revision could only read and write files (no network or shell), so the pins stay unverified, including `faiss-cpu==1.16.0`. Run `pip download faiss-cpu==1.16.0 --only-binary=:all:` yourself (Python 3.12) and note the outcome here; if it fails, pin the nearest older `faiss-cpu` that resolves. An earlier install attempt showed that `numpy==2.5.5` does not exist (latest listed was 2.4.6), so the numpy pin was corrected to 2.4.6; the other pins are not verified against PyPI either. CI installs the pin on Linux with Python 3.12. If the wheel is missing for your platform, for example Windows, use WSL2, or pin the nearest older `faiss-cpu` that has a wheel for your Python and record the result here.
 
 ## Architecture
 
@@ -140,7 +140,7 @@ No real evaluation has been completed, so there are no measured numbers, no comm
 - Scanned PDFs are unsupported (pages without a text layer are skipped with a warning).
 - The Windows `faiss-cpu` wheel may not exist for every Python; see the FAISS wheel check above.
 - The hash-embedder and rule-based fake used in tests and `--fake` say nothing about real model quality.
-- No screenshots, demo GIF or Lighthouse score are included yet. The only accessibility check is the automated axe test in `web/tests/ask.test.tsx` (color-contrast rule disabled because jsdom has no layout); the UI has not been audited with Lighthouse.
+- No screenshots, demo GIF or Lighthouse score are included yet, and the `npm test` and `next build` results have not been recorded here. Below 700px the metrics rail is static (in page flow) so it cannot cover the verdict. The only accessibility check is the automated axe test in `web/tests/ask.test.tsx` (color-contrast rule disabled because jsdom has no layout); the UI has not been audited with Lighthouse.
 
 ## Licences and credits
 

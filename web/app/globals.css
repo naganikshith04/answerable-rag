@@ -167,7 +167,7 @@ input[type="range"] { width: 100%; accent-color: var(--mint); min-height: 32px; 
   .lanes { grid-template-columns: repeat(2, minmax(260px, 1fr)); overflow-x: auto; padding-bottom: 8px; }
   .tabs { margin-left: 0; }
   .rail-metrics dd { font-size: 16px; }
-  body { padding-bottom: 140px; }
+  .rail { position: static; z-index: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
