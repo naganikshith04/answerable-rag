@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "answerable-rag"
+version = "0.1.0"
+description = "A RAG API that answers with citations and abstains when the documents lack the answer."
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = [
+  "fastapi==0.165.1",
+  "uvicorn==0.55.0",
+  "pydantic==2.14.4",
+  "faiss-cpu==1.16.0",
+  "numpy==2.5.5",
+  "ollama==0.6.4",
+  "httpx==0.29.0",
+  "pypdf==7.2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[tool.setuptools.packages.find]
+include = ["answerable_rag*", "evals*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not ollama'"
+markers = [
+  "ollama: live tests that need a running Ollama server (deselected by default)",
+]
