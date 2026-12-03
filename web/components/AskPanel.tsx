@@ -65,9 +65,18 @@ export function AskPanel() {
   const result = phase.kind === "done" ? phase.result : null;
   const retried = !!result && (result.retries > 0 || result.trace.some((t) => t.step === "rewrite"));
 
+  let numeral: { value: string; label: string } | null = null;
+  if (result && result.reason !== "no_documents") {
+    if (result.supported_fraction !== null) {
+      numeral = { value: result.supported_fraction.toFixed(2), label: "supported fraction" };
+    } else if (result.passages.length > 0 && typeof result.passages[0].dense === "number") {
+      numeral = { value: result.passages[0].dense.toFixed(2), label: "top retrieval score" };
+    }
+  }
+
   return (
     <div className="columns">
-      <section className="col raised" aria-labelledby="h-q">
+      <section className="question-col raised" aria-labelledby="h-q">
         <h2 id="h-q">Question</h2>
         <form
           onSubmit={(e) => {
@@ -95,31 +104,24 @@ export function AskPanel() {
         </ul>
       </section>
 
-      <section className="col raised" aria-labelledby="h-p">
-        <h2 id="h-p">Passages</h2>
-        {result && result.passages.length > 0 ? (
-          <ul className="passages">
-            {result.passages.map((p) => {
-              const q = active && active.chunk === p.chunk_id ? active.quote : null;
-              return (
-                <li key={p.chunk_id} className={`passage ${q ? "margin-line" : ""}`}>
-                  <div className="passage-head mono">
-                    <span>{p.chunk_id}</span>
-                    <span className="num">fused {p.fused.toFixed(4)}</span>
-                  </div>
-                  <p><Highlighted passage={p} quote={q} /></p>
-                </li>
-              );
-            })}
-          </ul>
-        ) : (
-          <p className="muted">{phase.kind === "loading" ? "Retrieving passages." : "Retrieved passages appear here with their scores."}</p>
+      <section className={`verdict-stage raised ${result ? (result.abstain ? "glow-violet-stage" : "glow-mint-stage") : ""}`} aria-labelledby="h-v" aria-live="polite">
+        <h2 id="h-v" className="stage-title">Verdict</h2>
+        {numeral && (
+          <p className={`numeral num ${result?.abstain ? "numeral-amber" : "numeral-mint"}`} data-testid="numeral">
+            {numeral.value}
+            <span className="numeral-label">{numeral.label}</span>
+          </p>
         )}
-      </section>
-
-      <section className="col raised" aria-labelledby="h-v" aria-live="polite">
-        <h2 id="h-v">Verdict</h2>
-        {phase.kind === "idle" && <p className="muted">Ask a question to see whether the documents can answer it.</p>}
+        {phase.kind === "idle" && (
+          <div className="poles">
+            <p className="muted">Ask a question to see whether the documents can answer it.</p>
+            <div className="pole-row">
+              <span className="pole pole-mint">Answer, with citations</span>
+              <span className="pole-or" aria-hidden="true">or</span>
+              <span className="pole pole-amber">Abstain, when the documents lack it</span>
+            </div>
+          </div>
+        )}
         {phase.kind === "loading" && <LoadingSieve />}
         {phase.kind === "error" && (
           <div role="alert" className="error-rail">
@@ -178,6 +180,28 @@ export function AskPanel() {
               </ol>
             </details>
           </>
+        )}
+      </section>
+
+      <section className="passages-col raised" aria-labelledby="h-p">
+        <h2 id="h-p">Passages</h2>
+        {result && result.passages.length > 0 ? (
+          <ul className="passages">
+            {result.passages.map((p) => {
+              const q = active && active.chunk === p.chunk_id ? active.quote : null;
+              return (
+                <li key={p.chunk_id} className={`passage ${q ? "margin-line" : ""}`}>
+                  <div className="passage-head mono">
+                    <span>{p.chunk_id}</span>
+                    <span className="num">fused {p.fused.toFixed(4)}</span>
+                  </div>
+                  <p><Highlighted passage={p} quote={q} /></p>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <p className="muted">{phase.kind === "loading" ? "Retrieving passages." : "Retrieved passages appear here with their scores."}</p>
         )}
       </section>
     </div>
