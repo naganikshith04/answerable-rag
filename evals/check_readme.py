@@ -32,7 +32,9 @@ def table_numbers(readme: str) -> list[float]:
     if START not in readme or END not in readme:
         return []
     block = readme.split(START, 1)[1].split(END, 1)[0]
-    return [float(m) for m in _NUM.findall(block)]
+    # Only table rows hold results; prose in the block (for example "SQuAD 2.0") is not a measured number.
+    rows = [line for line in block.splitlines() if line.lstrip().startswith("|")]
+    return [float(m) for line in rows for m in _NUM.findall(line)]
 
 
 def check(readme: str, results: list[dict[str, Any]], manifest: dict[str, Any] | None = None) -> list[str]:

@@ -107,6 +107,7 @@ def test_check_readme_numbers():
     readme = "<!-- results:start -->\n| B4 | 0.8123 | 0.5 |\n<!-- results:end -->\n"
     results = [{"meta": {"dataset_sha256": "abc"}, "p": 0.8123, "r": 0.5}]
     assert table_numbers(readme) == [0.8123, 0.5]
+    assert table_numbers("<!-- results:start -->\nBuilt from SQuAD 2.0; no runs yet.\n<!-- results:end -->\n") == []
     assert check("no table here", results) == []
     assert check(readme, results, {"dataset_sha256": "abc"}) == []
     problems = check(readme.replace("0.5 |", "0.6123 |"), results)
